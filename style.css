@@ -1,0 +1,284 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui;
+}
+:root{
+    --clr1: #0D0D0D;
+    --clr2: #FFFFFF;
+    --clr3: #FF7B00;
+    --clr4: #B0B0B0; 
+}
+header{
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+nav{
+    position: sticky;
+    top: 0;
+    background-color: var(--clr1);
+    display: flex;
+    justify-content: space-around;
+}
+nav ul{
+    display: flex;
+    gap: 1rem;
+}
+nav h5{
+    margin: 0.5rem 0;
+    background-color: var(--clr3);
+    padding: 0.5rem;
+    border-radius: 20px;
+}
+nav ul li{
+    list-style: none;
+}
+nav ul li a{
+    display: block;
+    text-decoration: none;
+    color: var(--clr4);
+    margin: 0.5rem 0;
+    padding: 0.4rem;
+    border-radius: 20px;
+    transition: 0.7s;
+    position: relative;
+    z-index: 1;
+}
+nav ul li a::before{
+    width: 0%;
+    height: 100%;
+    position: absolute;
+    content: "";
+    background-color: var(--clr3);
+    border-radius: 5px;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    transition: 0.4s;
+}
+nav ul li a:hover::before{
+    width: 100%;
+    visibility: visible;
+    color: var(--clr1);
+}
+nav ul li a:hover{   
+    color: var(--clr1);
+}
+main .hero{
+    width: 100%;
+    height: 100vh;
+    background-image: url(pho2.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+main .hero-face{
+    text-align: center;
+    transform: translateY(20px);
+    transition: 1s;
+
+}
+main .hero-face .hero-text{
+    overflow: hidden;
+    animation: hero 3s steps(18) 2;
+    animation-delay: 1s;
+    white-space: nowrap;
+}
+@keyframes hero{
+    from{
+        border-right: 5px solid;
+        width: 0;
+    }
+    to{
+        border-right: 5px solid;
+        width: 100%;
+    }
+}
+main .hero-face .hero-text h1{
+    font-size: 4rem;
+    font-family: impact;
+}
+main .hero-face .shop-now{
+    border: none;
+    padding: 0.2rem;
+    border-radius: 5px;
+    transition: 0.7s linear;
+}
+main .hero-face .shop-now:hover{
+    transform: scale(1.25);
+    color: var(--clr2);
+    background-color: var(--clr3);
+}
+main .hero-face.show{
+    transform: translateY(0);
+    opacity: 1;
+}
+main .dot{
+    width: 15px;
+    height: 15px;
+    margin: 10px;
+    border-radius: 20px;
+    border: none;
+}
+main .shoes{
+    padding: 1rem 0.7rem;
+    background-color: var(--clr1);
+    height: 100%;
+    color: var(--clr3);
+}
+main .shoes h2{
+    margin: 0.5rem 0;
+    padding: 0.2rem;
+    font-size: xx-large;
+    font-family: impact;
+    animation: rise 1s linear;
+}
+main .Products{
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+}
+main .Products .shoe{
+    width: 200px;
+    height: 400px;
+    text-align: center;
+    box-shadow: 1px 1px 5px var(--clr4);
+    opacity: 0;
+    transition: all 0.6s ease;
+    transform: translateY(-40px);
+}
+main .Products .shoe img{
+    width: 100%;
+    height: 80%;
+}
+main .products .shoe .btn{
+    background-color: var(--clr2);
+    color: var(--clr1);
+    display: inline-block;
+    padding: 0 0.4rem;
+    border-radius: 10px;
+    transition: all 0.6s ease;
+    cursor: pointer;
+}
+main .products .shoe .btn:hover{
+    background-color: var(--clr4);
+}
+main .products .shoe.show{
+    opacity: 1;
+    transform: translateY(0);
+}
+
+main .products .shoe:hover{
+    filter: drop-shadow(1px 1px -10px);
+    background-color: var(--clr1);
+    transform: scale(1.05);   
+}
+main .testimonies{
+    padding: 0.75rem;
+    background-color: var(--clr4);
+}
+main .testimonies h2{
+    font-family: impact;
+    text-transform: uppercase;
+}
+main .testimonies .reviews{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.5rem;
+    justify-content: space-around;
+}
+main .testimonies .reviews .card{
+    background-color: var(--clr1);
+    color: var(--clr4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 300px;
+    max-height: 300px;
+    height: 100%;
+    width: 100%;
+    padding: 1rem 0.75rem;
+    margin: 1rem 0;
+    opacity: 0;
+
+}
+main .testimonies .reviews .card.slide{
+    opacity: 1;
+}
+main .testimonies .reviews .card img{
+    width: 100px;
+    height: 100px;
+    border-radius: 100%;
+}
+main .testimonies .reviews .card .star{
+    color: gold;
+}
+main .testimonies .reviews .card:hover{
+   box-shadow: 0 4px 12px black;  
+}
+footer .About-us{
+    padding: 0.5rem;
+    background-color: var(--clr3);
+}
+footer .About-us p{
+    color: var(--clr2);
+}
+footer .About-us h2{
+    font-family: impact;
+    margin: 0.5rem;
+}
+footer .About-us .socials{
+    margin: 1rem 0;
+    display: flex;
+    justify-content: space-around;
+}
+footer .About-us .socials ul{
+    display: flex;
+    flex-direction: column;
+
+}
+footer .About-us .socials ul li{
+    list-style: none;
+    margin: 0.5rem 0;
+    background-color: var(--clr1);
+    padding: 0.3rem;
+    color: var(--clr2);
+    border-radius: 20px;
+    transition: 0.3s ease-in;
+    text-align: center;
+}
+footer .About-us .socials ul li:hover{
+    transform: scale(1.3);
+    color: var(--clr1);
+    background-color: var(--clr2);
+}
+footer .About-us .copy {
+    display: flex;
+    justify-content: center;
+}
+footer .About-us .copy h4{
+    background-color: var(--clr1);
+    color: var(--clr4);
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    border-radius: 20px;
+}
+.copy,.nav,.about-sec,
+.conditions,.about-sec,.connect{
+    transition: 0.6s ease;
+    opacity: 0;
+    transform: translateY(15px);
+}
+.copy.show,.nav.show,.about-sec.show,
+.conditions.show,.about-sec.show,.connect.show{
+    opacity: 1;
+    transform: translateY(0);
+}
+
